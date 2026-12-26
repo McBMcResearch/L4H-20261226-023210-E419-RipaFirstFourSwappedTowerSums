@@ -9,5 +9,33 @@
   "harness_revision": "c3cc674c329f4bbd68aeccbe70e4f853dbaeba06",
   "repository": "lean4human/L4H-20261226-023210-E419-RipaFirstFourSwappedTowerSums",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "written-result",
+      "state": "preparing",
+      "target_digest": "96d4a02e6b752350e6ce750273aa548be3536fa665ab8de2dec3acacfae887ad",
+      "source": {
+        "revision": "b6b6981a72767764f97584847aca820141784409",
+        "path": "README.md",
+        "sha256": "6d3c86f072573d5968a9301406d359f14b4aa7d70f725aeddf738656f58270e2",
+        "authors": [
+          "Marco Ripà"
+        ],
+        "locator": "Marco Ripà, OEIS A398339, revision twenty three, lines two and three, the four initial distinct sums.",
+        "prior_credit": "Marco Ripà listed the first four values in the data for this sequence."
+      },
+      "reading": {
+        "en": {
+          "statement": "The first four distinct sums $T(x,y)+T(y,x)$ of towers with base and height interchanged are $8,43,65792,15251194969974$, in that order.",
+          "title": "The first four distinct sums of power towers with interchanged base and height",
+          "value": "The table records every value up to its last entry, including sums with equal inputs."
+        },
+        "zh": {
+          "statement": "底数与高度互换的幂塔和 $T(x,y)+T(y,x)$ 从小到大排列并去重后，前四项依次为 $8,43,65792,15251194969974$。",
+          "title": "底数与高度互换的两个幂塔之和的前四个不同值",
+          "value": "这张表给出截至第四项的所有不同值，包括两个参数相等的情形。"
+        }
+      }
+    }
+  }
 }
