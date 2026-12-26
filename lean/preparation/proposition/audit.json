@@ -1,0 +1,73 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "At height two the operation gives b to the power b. Height zero is only a recursion seed.",
+      "clause": "tower",
+      "conclusion": "A height successor adds one outer exponentiation with the chosen base.",
+      "definitions": "At zero height it is one, and the rank-three recursion gives ordinary exponentiation.",
+      "dependencies": "The pinned Hyperoperation declaration and its rank-three theorem supply the recursion.",
+      "hypotheses": "Each positive tower uses a natural base at least two and a natural height at least two.",
+      "nonvacuity": "Base two at height three gives sixteen, in agreement with the original example.",
+      "quantifiers": "The rank-four operation is used for both choices of base and height.",
+      "scope_and_credit": "The operation is the tetration explicitly named by Ripà on line three.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The diagonal pair two and two is legal and gives the smallest listed term eight.",
+      "clause": "swap",
+      "conclusion": "The sum is invariant under exchanging the two inputs, as required by the definition.",
+      "definitions": "The second occurrence of hyperoperation exchanges its base and height.",
+      "dependencies": "Ordinary natural addition combines the two natural powers exactly.",
+      "hypotheses": "The two coordinates are each at least two and may coincide.",
+      "nonvacuity": "For inputs two and three the two values are sixteen and twenty-seven.",
+      "quantifiers": "Both summands are evaluated at the same pair of natural inputs.",
+      "scope_and_credit": "This is the symmetric special case of the unrestricted pair sum, stated on line three.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The equal input pair is allowed, while any pair containing one is excluded.",
+      "clause": "domain",
+      "conclusion": "Every represented value and only a represented value satisfies the membership predicate.",
+      "definitions": "The witness predicate is a pair of lower bounds followed by equality of the sum to n.",
+      "dependencies": "The domain requires only the usual natural order and equality, with no overflow semantics.",
+      "hypotheses": "Each inequality excludes zero and one, so all permitted integers are covered by naturals.",
+      "nonvacuity": "The pair two and two meets both inequalities and witnesses membership of eight.",
+      "quantifiers": "Membership existentially quantifies over both natural input coordinates.",
+      "scope_and_credit": "Line three specifies integers greater than one without a distinctness condition.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The upper endpoint is included, and zero is correctly outside the represented set.",
+      "clause": "through",
+      "conclusion": "A tested value has exactly the stated membership characterization at all preceding values.",
+      "definitions": "The bound is the literal 15251194969974, equal to twice three to the twenty-seventh power.",
+      "dependencies": "Both argument monotonicities of tetration justify the finite exact arithmetic check.",
+      "hypotheses": "The bound is on the sum rather than a limitation on either pair of generators.",
+      "nonvacuity": "The pair three and three attains the endpoint using two identical summands.",
+      "quantifiers": "The statement tests every natural number up to the fourth listed value inclusive.",
+      "scope_and_credit": "The upper endpoint is the fourth term on the fixed data line, without a claim beyond it.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The lower two are supplied by pairs two and two, then two and three.",
+      "clause": "data",
+      "conclusion": "The list contains 8, 43, 65792 and 15251194969974 with no other represented value below its end.",
+      "definitions": "The four right hand alternatives are concrete distinct numbers in ascending order.",
+      "dependencies": "The finite exact enumeration also checks all pairs needed through the next larger term.",
+      "hypotheses": "Every term uses bases and heights at least two as in the common domain.",
+      "nonvacuity": "Pairs two and four and three and three respectively realize the last two terms.",
+      "quantifiers": "The biconditional characterizes membership independently for every value in the tested range.",
+      "scope_and_credit": "The list appears in line two of the fixed OEIS edition and has starting index one.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "33bd86e29892de43ea6384035cfac6e5be0a7605113aa78bedc697446ef7caef",
+  "repository": "lean4human/L4H-20261226-023210-E419-RipaFirstFourSwappedTowerSums",
+  "reviewer_operation": "site-review-WuTsOlnXkRmVDSlNyIbb1Aq5v_CNkEx_1dntVTtFdPk",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "The source defines symmetric tetration sums on pairs of integers above one. The clauses verify that domain and operation and account for every quantifier and condition of the stated result. The first four literals and the rank-four recursion match lines two and three. To verify the prefix, use the fifth term as a bound. At least one input at least six would give a tower at least two to height six, so ten unordered pairs suffice. Their ordered values through the fifth witness match.",
+  "source_digest": "6d3c86f072573d5968a9301406d359f14b4aa7d70f725aeddf738656f58270e2",
+  "target_id": "proposition"
+}
