@@ -12,18 +12,6 @@
   "targets": {
     "proposition": {
       "kind": "written-result",
-      "state": "preparing",
-      "target_digest": "96d4a02e6b752350e6ce750273aa548be3536fa665ab8de2dec3acacfae887ad",
-      "source": {
-        "revision": "b6b6981a72767764f97584847aca820141784409",
-        "path": "README.md",
-        "sha256": "6d3c86f072573d5968a9301406d359f14b4aa7d70f725aeddf738656f58270e2",
-        "authors": [
-          "Marco Ripà"
-        ],
-        "locator": "Marco Ripà, OEIS A398339, revision twenty three, lines two and three, the four initial distinct sums.",
-        "prior_credit": "Marco Ripà listed the first four values in the data for this sequence."
-      },
       "reading": {
         "en": {
           "statement": "The first four distinct sums $T(x,y)+T(y,x)$ of towers with base and height interchanged are $8,43,65792,15251194969974$, in that order.",
@@ -35,7 +23,43 @@
           "title": "底数与高度互换的两个幂塔之和的前四个不同值",
           "value": "这张表给出截至第四项的所有不同值，包括两个参数相等的情形。"
         }
-      }
+      },
+      "review": {
+        "boundary_cases": "Equal inputs are allowed. The upper bound is inclusive and the reversed pair does not contribute a second value.",
+        "correspondence": {
+          "conclusion": "Up to and including the fourth entry, representability is equivalent to membership in the printed list.",
+          "correspondence": "The biconditional includes each listed sum and excludes every intervening or smaller natural number. The four constants are strictly increasing.",
+          "definitions": "Integer inputs at least two. A tower starts at one at height zero. Rank four of the hyperoperation applies ordinary exponentiation once per level. Sum a tower and the tower obtained by interchanging the two inputs.",
+          "hypotheses": "For integers $b\\ge2$ put $T(b,0)=1$ and $T(b,h+1)=b^{T(b,h)}$ for $h\\ge0$. For integers $x,y\\ge2$ let $S(x,y)=T(x,y)+T(y,x)$. List the distinct values of $S$ in increasing order starting at index $1$. The two inputs may coincide.",
+          "reviewer": "site-review-WuTsOlnXkRmVDSlNyIbb1Aq5v_CNkEx_1dntVTtFdPk",
+          "scope": "Equal inputs are allowed. The upper bound is inclusive and the reversed pair does not contribute a second value.",
+          "source_statement": "The first four distinct sums $T(x,y)+T(y,x)$ of towers with base and height interchanged are $8,43,65792,15251194969974$, in that order."
+        },
+        "dependencies": "Rank four hyperoperation, natural powers, addition, order, finite sets and natural primality.",
+        "domains": "Integer inputs at least two. A tower starts at one at height zero. Rank four of the hyperoperation applies ordinary exponentiation once per level. Sum a tower and the tower obtained by interchanging the two inputs.",
+        "evidence": {
+          "audit_sha256": "be86ce5bddef3715c88211e207d2ba7a2874e3bfcc3a2ea4b87b98cc7cbe52db",
+          "owner_pull_request": 1,
+          "proposal_sha256": "33bd86e29892de43ea6384035cfac6e5be0a7605113aa78bedc697446ef7caef"
+        },
+        "nonvacuity": "Two and two give eight. Two and three give sixteen plus twenty seven. Both are allowed pairs in the same image.",
+        "preparer": "site-publication-b6b6981a72767764f97584847aca820141784409",
+        "reviewer": "site-review-WuTsOlnXkRmVDSlNyIbb1Aq5v_CNkEx_1dntVTtFdPk",
+        "source_sha256": "6d3c86f072573d5968a9301406d359f14b4aa7d70f725aeddf738656f58270e2",
+        "target_digest": "96d4a02e6b752350e6ce750273aa548be3536fa665ab8de2dec3acacfae887ad"
+      },
+      "source": {
+        "authors": [
+          "Marco Ripà"
+        ],
+        "locator": "Marco Ripà, OEIS A398339, revision twenty three, lines two and three, the four initial distinct sums.",
+        "path": "README.md",
+        "prior_credit": "Marco Ripà listed the first four values in the data for this sequence.",
+        "revision": "b6b6981a72767764f97584847aca820141784409",
+        "sha256": "6d3c86f072573d5968a9301406d359f14b4aa7d70f725aeddf738656f58270e2"
+      },
+      "state": "ready",
+      "target_digest": "96d4a02e6b752350e6ce750273aa548be3536fa665ab8de2dec3acacfae887ad"
     }
   }
 }

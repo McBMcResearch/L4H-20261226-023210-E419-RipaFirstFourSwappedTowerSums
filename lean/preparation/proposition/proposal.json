@@ -1,0 +1,99 @@
+{
+  "clauses": [
+    {
+      "excerpt": "^^ denotes tetration",
+      "id": "tower",
+      "lean_fragment": "hyperoperation 4 x y",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "x^^y + y^^x",
+      "id": "swap",
+      "lean_fragment": "hyperoperation 4 x y + hyperoperation 4 y x",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "x and y are integers greater than 1",
+      "id": "domain",
+      "lean_fragment": "∃ x y : ℕ, 2 ≤ x ∧ 2 ≤ y ∧ interchangedTowerSum x y = n",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "15251194969974",
+      "id": "through",
+      "lean_fragment": "∀ n : ℕ, n ≤ 15251194969974",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "8,43,65792,15251194969974",
+      "id": "data",
+      "lean_fragment": "isInterchangedSum n ↔ n = 8 ∨ n = 43 ∨ n = 65792 ∨ n = 15251194969974",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "written-result",
+  "producer_operation": "site-publication-b6b6981a72767764f97584847aca820141784409",
+  "reading": {
+    "en": {
+      "contribution": "The table records every value up to its last entry, including sums with equal inputs.",
+      "credit": "Marco Ripà listed the first four values in the data for this sequence.",
+      "motivation": "Three of the smallest sums involve a tower of twos. Which pair interrupts that pattern?",
+      "statement": "The first four distinct sums $T(x,y)+T(y,x)$ of towers with base and height interchanged are $8,43,65792,15251194969974$, in that order.",
+      "title": "The first four distinct sums of power towers with interchanged base and height"
+    },
+    "zh": {
+      "contribution": "这张表给出截至第四项的所有不同值，包括两个参数相等的情形。",
+      "credit": "Marco Ripà 在数列的数据栏列出了前四个值。",
+      "motivation": "最小的三个和都用到以二为底的幂塔。哪一对参数首先打破这个规律？",
+      "statement": "底数与高度互换的幂塔和 $T(x,y)+T(y,x)$ 从小到大排列并去重后，前四项依次为 $8,43,65792,15251194969974$。",
+      "title": "底数与高度互换的两个幂塔之和的前四个不同值"
+    }
+  },
+  "repository": "lean4human/L4H-20261226-023210-E419-RipaFirstFourSwappedTowerSums",
+  "review_scope": {
+    "boundary_cases": "Equal inputs are allowed. The upper bound is inclusive and the reversed pair does not contribute a second value.",
+    "correspondence": {
+      "conclusion": "Up to and including the fourth entry, representability is equivalent to membership in the printed list.",
+      "correspondence": "The biconditional includes each listed sum and excludes every intervening or smaller natural number. The four constants are strictly increasing.",
+      "definitions": "Integer inputs at least two. A tower starts at one at height zero. Rank four of the hyperoperation applies ordinary exponentiation once per level. Sum a tower and the tower obtained by interchanging the two inputs.",
+      "hypotheses": "For integers $b\\ge2$ put $T(b,0)=1$ and $T(b,h+1)=b^{T(b,h)}$ for $h\\ge0$. For integers $x,y\\ge2$ let $S(x,y)=T(x,y)+T(y,x)$. List the distinct values of $S$ in increasing order starting at index $1$. The two inputs may coincide.",
+      "reviewer": "site-review-WuTsOlnXkRmVDSlNyIbb1Aq5v_CNkEx_1dntVTtFdPk",
+      "scope": "Equal inputs are allowed. The upper bound is inclusive and the reversed pair does not contribute a second value.",
+      "source_statement": "The first four distinct sums $T(x,y)+T(y,x)$ of towers with base and height interchanged are $8,43,65792,15251194969974$, in that order."
+    },
+    "dependencies": "Rank four hyperoperation, natural powers, addition, order, finite sets and natural primality.",
+    "domains": "Integer inputs at least two. A tower starts at one at height zero. Rank four of the hyperoperation applies ordinary exponentiation once per level. Sum a tower and the tower obtained by interchanging the two inputs.",
+    "nonvacuity": "Two and two give eight. Two and three give sixteen plus twenty seven. Both are allowed pairs in the same image.",
+    "preparer": "site-publication-b6b6981a72767764f97584847aca820141784409",
+    "reviewer": "site-review-WuTsOlnXkRmVDSlNyIbb1Aq5v_CNkEx_1dntVTtFdPk",
+    "source_sha256": "6d3c86f072573d5968a9301406d359f14b4aa7d70f725aeddf738656f58270e2",
+    "target_digest": "96d4a02e6b752350e6ce750273aa548be3536fa665ab8de2dec3acacfae887ad"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Marco Ripà"
+    ],
+    "locator": "Marco Ripà, OEIS A398339, revision twenty three, lines two and three, the four initial distinct sums.",
+    "path": "README.md",
+    "prior_credit": "Marco Ripà listed the first four values in the data for this sequence.",
+    "revision": "b6b6981a72767764f97584847aca820141784409",
+    "sha256": "6d3c86f072573d5968a9301406d359f14b4aa7d70f725aeddf738656f58270e2"
+  },
+  "source_digest": "6d3c86f072573d5968a9301406d359f14b4aa7d70f725aeddf738656f58270e2",
+  "sources": {
+    "README.md": {
+      "sha256": "6d3c86f072573d5968a9301406d359f14b4aa7d70f725aeddf738656f58270e2"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib.Data.Nat.Hyperoperation\n\ndef interchangedTowerSum (x y : ℕ) : ℕ :=\n  hyperoperation 4 x y + hyperoperation 4 y x\n\ndef isInterchangedSum (n : ℕ) : Prop :=\n  ∃ x y : ℕ, 2 ≤ x ∧ 2 ≤ y ∧ interchangedTowerSum x y = n\n\ndef wishpool_target_prop : Prop :=\n  ∀ n : ℕ, n ≤ 15251194969974 →\n    (isInterchangedSum n ↔ n = 8 ∨ n = 43 ∨ n = 65792 ∨ n = 15251194969974)\n",
+    "state": "preparing",
+    "target_digest": "96d4a02e6b752350e6ce750273aa548be3536fa665ab8de2dec3acacfae887ad"
+  },
+  "target_id": "proposition"
+}
